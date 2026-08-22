@@ -1121,6 +1121,34 @@
             }
         }
 
+.refresh-button {
+    margin-left: 12px;
+    padding: 7px 12px;
+    border: 1px solid rgba(0, 140, 255, 0.35);
+    border-radius: 7px;
+    background: rgba(0, 140, 255, 0.08);
+    color: #5eb1ff;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.refresh-button:hover {
+    background: rgba(0, 140, 255, 0.18);
+    border-color: rgba(0, 140, 255, 0.6);
+    color: #fff;
+}
+
+.refresh-button:active {
+    transform: scale(0.96);
+}
+
+.refresh-button.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+        
     </style>
 </head>
 
@@ -1191,15 +1219,18 @@
         </span>
 
 
-        <span class="live-update">
+       <div class="live-update">
+    <span class="status-dot"></span>
+    <span id="updateStatus">Atualização automática</span>
 
-            <span class="status-dot"></span>
-
-            Atualização automática
-
-        </span>
-
-    </div>
+    <button
+        id="refreshButton"
+        class="refresh-button"
+        onclick="manualRefresh()"
+    >
+        ↻ ATUALIZAR
+    </button>
+</div>
 
 
 
@@ -1980,7 +2011,29 @@ setInterval(
     5000
 );
 
+/* ============================================================
+   BOTÃO ATUALIZAR MANUALMENTE
+============================================================ */
 
+const refreshButton = document.getElementById("refreshButton");
+
+if (refreshButton) {
+    refreshButton.addEventListener("click", async () => {
+        refreshButton.classList.add("loading");
+        refreshButton.textContent = "ATUALIZANDO...";
+
+        try {
+            await checkForNewCodes();
+        } catch (error) {
+            console.error("Erro ao atualizar:", error);
+        } finally {
+            refreshButton.classList.remove("loading");
+            refreshButton.textContent = "ATUALIZAR";
+        }
+    });
+}
+
+    
 </script>
 
 </body>
