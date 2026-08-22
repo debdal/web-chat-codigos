@@ -1,1 +1,1979 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Web Chat — Códigos</title>
+
+    <meta
+        name="description"
+        content="Central de códigos Web Chat"
+    >
+
+    <meta name="theme-color" content="#05080d">
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           CORES
+        ===================================================== */
+
+        :root {
+
+            --background: #05080d;
+
+            --surface: #0a1018;
+
+            --surface-hover: #0d1520;
+
+            --border: rgba(255,255,255,0.07);
+
+            --blue: #1683ff;
+
+            --blue-light: #72b7ff;
+
+            --blue-soft: rgba(22,131,255,0.10);
+
+            --green: #31d17c;
+
+            --text: #f5f7fa;
+
+            --text-secondary: #8b98a9;
+
+            --text-muted: #596575;
+
+            --radius: 16px;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+
+                radial-gradient(
+                    circle at 50% -20%,
+                    rgba(22,131,255,0.14),
+                    transparent 40%
+                ),
+
+                var(--background);
+
+            color: var(--text);
+
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+
+            height: 72px;
+
+            border-bottom:
+                1px solid var(--border);
+
+            background:
+                rgba(5,8,13,0.84);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 28px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 11px;
+        }
+
+
+        .brand-logo {
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #1683ff,
+                    #0758c9
+                );
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: 800;
+
+            box-shadow:
+                0 7px 25px
+                rgba(22,131,255,0.22);
+        }
+
+
+        .brand-name {
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            letter-spacing: -0.3px;
+        }
+
+
+        /* =====================================================
+           STATUS
+        ===================================================== */
+
+        .status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--text-secondary);
+
+            font-size: 12px;
+
+            font-weight: 500;
+        }
+
+
+        .status-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                var(--green);
+
+            box-shadow:
+
+                0 0 0 4px
+                rgba(49,209,124,0.08),
+
+                0 0 14px
+                rgba(49,209,124,0.35);
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        main {
+
+            width:
+                min(
+                    720px,
+                    calc(100% - 32px)
+                );
+
+            margin:
+                0 auto;
+
+            padding:
+                70px 0 45px;
+        }
+
+
+        /* =====================================================
+           INTRO
+        ===================================================== */
+
+        .intro {
+
+            text-align: center;
+
+            margin-bottom: 42px;
+        }
+
+
+        .eyebrow {
+
+            color:
+                var(--blue);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing: 1.8px;
+
+            margin-bottom: 13px;
+        }
+
+
+        h1 {
+
+            font-size:
+                clamp(
+                    30px,
+                    5vw,
+                    40px
+                );
+
+            line-height: 1.1;
+
+            letter-spacing: -1.5px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .subtitle {
+
+            color:
+                var(--text-secondary);
+
+            font-size: 14px;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           SECTION HEADER
+        ===================================================== */
+
+        .section-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 14px;
+        }
+
+
+        .section-title {
+
+            color: #aeb9c8;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1.4px;
+        }
+
+
+        .live-update {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #6e7c8e;
+
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           CODES LIST
+        ===================================================== */
+
+        .codes-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+        }
+
+
+        /* =====================================================
+           CODE CARD
+        ===================================================== */
+
+        .code-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+
+                linear-gradient(
+                    145deg,
+                    rgba(12,19,29,0.98),
+                    rgba(8,14,22,0.98)
+                );
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            padding: 19px;
+
+            transition:
+
+                border-color 0.2s ease,
+
+                background 0.2s ease,
+
+                transform 0.2s ease,
+
+                box-shadow 0.2s ease;
+
+            animation:
+                cardAppear 0.35s ease both;
+        }
+
+
+        .code-card:hover {
+
+            background:
+                var(--surface-hover);
+
+            border-color:
+                rgba(22,131,255,0.22);
+        }
+
+
+        /* =====================================================
+           NOVO CÓDIGO
+        ===================================================== */
+
+        .code-card.new-code {
+
+            border-color:
+                rgba(22,131,255,0.45);
+
+            box-shadow:
+
+                0 0 0 1px
+                rgba(22,131,255,0.05),
+
+                0 12px 35px
+                rgba(0,0,0,0.18);
+        }
+
+
+        /*
+           Barra azul lateral do código novo
+        */
+
+        .code-card.new-code::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+
+            top: 0;
+
+            bottom: 0;
+
+            width: 2px;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    transparent,
+                    var(--blue),
+                    transparent
+                );
+
+            animation:
+                newIndicator 2s ease-in-out;
+        }
+
+
+        @keyframes newIndicator {
+
+            0% {
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.65;
+            }
+        }
+
+
+        @keyframes cardAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-8px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =====================================================
+           PARTE SUPERIOR DO CARD
+        ===================================================== */
+
+        .code-top {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 11px;
+
+            min-height: 30px;
+        }
+
+
+        /* =====================================================
+           SERVIÇO
+        ===================================================== */
+
+        .service {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+        }
+
+
+        .service-icon {
+
+            width: 30px;
+
+            height: 30px;
+
+            border-radius: 8px;
+
+            background:
+                var(--blue-soft);
+
+            border:
+                1px solid
+                rgba(22,131,255,0.12);
+
+            color:
+                var(--blue);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 12px;
+
+            font-weight: 800;
+        }
+
+
+        .service-name {
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           HORÁRIO
+        ===================================================== */
+
+        .time {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            color:
+                var(--blue-light);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            font-variant-numeric:
+                tabular-nums;
+
+            letter-spacing: 0.2px;
+
+            white-space: nowrap;
+        }
+
+
+        .time::before {
+
+            content: "◷";
+
+            color:
+                #3f9cff;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           DESCRIÇÃO
+        ===================================================== */
+
+        .code-description {
+
+            color:
+                var(--text-secondary);
+
+            font-size: 12px;
+
+            margin-bottom: 14px;
+        }
+
+
+        /* =====================================================
+           LINHA DO CÓDIGO
+        ===================================================== */
+
+        .code-row {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        /* =====================================================
+           CÓDIGO
+        ===================================================== */
+
+        .code-value {
+
+            flex: 1;
+
+            min-width: 0;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            padding: 0 15px;
+
+            border-radius: 11px;
+
+            background:
+                #060b12;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.055);
+
+            color:
+                #ffffff;
+
+            font-family:
+                "SFMono-Regular",
+                Consolas,
+                "Liberation Mono",
+                monospace;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           COPIAR
+        ===================================================== */
+
+        .copy-button {
+
+            height: 48px;
+
+            padding: 0 18px;
+
+            border:
+                1px solid
+                rgba(22,131,255,0.25);
+
+            border-radius: 11px;
+
+            background:
+                var(--blue-soft);
+
+            color:
+                #5da9ff;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+
+                background 0.2s ease,
+
+                border-color 0.2s ease,
+
+                color 0.2s ease,
+
+                transform 0.1s ease;
+        }
+
+
+        .copy-button:hover {
+
+            background:
+                rgba(22,131,255,0.18);
+
+            border-color:
+                rgba(22,131,255,0.45);
+
+            color: white;
+        }
+
+
+        .copy-button:active {
+
+            transform:
+                scale(0.97);
+        }
+
+
+        .copy-button.copied {
+
+            background:
+                rgba(49,209,124,0.10);
+
+            border-color:
+                rgba(49,209,124,0.25);
+
+            color:
+                var(--green);
+        }
+
+
+        /* =====================================================
+           CARREGAR MAIS
+        ===================================================== */
+
+        .load-more-wrapper {
+
+            display: flex;
+
+            justify-content: center;
+
+            padding:
+                25px 0 8px;
+        }
+
+
+        .load-more {
+
+            height: 43px;
+
+            padding:
+                0 22px;
+
+            border-radius: 10px;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                #0b121c;
+
+            color:
+                #9aa7b8;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                0.2s;
+        }
+
+
+        .load-more:hover {
+
+            color: white;
+
+            border-color:
+                rgba(22,131,255,0.35);
+
+            background:
+                rgba(22,131,255,0.08);
+        }
+
+
+        .load-more.hidden {
+
+            display: none;
+        }
+
+
+        /* =====================================================
+           ESTADO VAZIO
+        ===================================================== */
+
+        .empty {
+
+            padding:
+                60px 20px;
+
+            text-align:
+                center;
+
+            border:
+                1px dashed
+                rgba(255,255,255,0.08);
+
+            border-radius:
+                var(--radius);
+
+            color:
+                var(--text-muted);
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align:
+                center;
+
+            padding:
+                20px 20px 40px;
+
+            color:
+                #414c5b;
+
+            font-size: 10px;
+        }
+
+
+        .automatic {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 8px;
+
+            color:
+                #647286;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        .toast {
+
+            position: fixed;
+
+            left: 50%;
+
+            bottom: 25px;
+
+            transform:
+                translate(-50%,20px);
+
+            opacity: 0;
+
+            pointer-events: none;
+
+            padding:
+                11px 16px;
+
+            border-radius: 10px;
+
+            background:
+                #111a27;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            color: white;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 15px 40px
+                rgba(0,0,0,0.35);
+
+            transition:
+                opacity 0.25s ease,
+
+                transform 0.25s ease;
+
+            z-index: 1000;
+        }
+
+
+        .toast.show {
+
+            opacity: 1;
+
+            transform:
+                translate(-50%,0);
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 600px) {
+
+            header {
+
+                height: 64px;
+
+                padding:
+                    0 17px;
+            }
+
+
+            .brand-logo {
+
+                width: 33px;
+
+                height: 33px;
+
+                border-radius: 9px;
+            }
+
+
+            .brand-name {
+
+                font-size: 14px;
+            }
+
+
+            main {
+
+                width:
+                    calc(100% - 24px);
+
+                padding-top:
+                    48px;
+            }
+
+
+            .intro {
+
+                margin-bottom:
+                    34px;
+            }
+
+
+            h1 {
+
+                font-size: 30px;
+            }
+
+
+            .subtitle {
+
+                font-size: 13px;
+            }
+
+
+            .section-header {
+
+                margin-bottom:
+                    11px;
+            }
+
+
+            .live-update {
+
+                font-size: 10px;
+            }
+
+
+            .code-card {
+
+                padding:
+                    15px;
+            }
+
+
+            .code-top {
+
+                align-items:
+                    center;
+
+                margin-bottom:
+                    10px;
+            }
+
+
+            .service-name {
+
+                font-size:
+                    13px;
+            }
+
+
+            .time {
+
+                color:
+                    var(--blue-light);
+
+                font-size:
+                    12px;
+
+                font-weight:
+                    700;
+            }
+
+
+            .time::before {
+
+                font-size:
+                    13px;
+            }
+
+
+            .code-description {
+
+                margin-bottom:
+                    12px;
+            }
+
+
+            .code-row {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    stretch;
+            }
+
+
+            .code-value {
+
+                width:
+                    100%;
+
+                height:
+                    50px;
+
+                justify-content:
+                    center;
+
+                font-size:
+                    17px;
+            }
+
+
+            .copy-button {
+
+                width:
+                    100%;
+
+                height:
+                    43px;
+            }
+
+
+            .status {
+
+                font-size:
+                    0;
+            }
+
+
+            .status-dot {
+
+                width:
+                    8px;
+
+                height:
+                    8px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            ◈
+        </div>
+
+        <div class="brand-name">
+            WEB CHAT
+        </div>
+
+    </div>
+
+
+    <div class="status">
+
+        <span class="status-dot"></span>
+
+        SISTEMA ONLINE
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================================================
+     CONTEÚDO
+========================================================= -->
+
+<main>
+
+
+    <section class="intro">
+
+        <div class="eyebrow">
+            Central de códigos
+        </div>
+
+        <h1>
+            Códigos recentes
+        </h1>
+
+        <p class="subtitle">
+            Os códigos recebidos aparecerão automaticamente aqui.
+        </p>
+
+    </section>
+
+
+
+    <div class="section-header">
+
+        <span class="section-title">
+            Últimos códigos
+        </span>
+
+
+        <span class="live-update">
+
+            <span class="status-dot"></span>
+
+            Atualização automática
+
+        </span>
+
+    </div>
+
+
+
+    <section
+        class="codes-list"
+        id="codesList"
+    ></section>
+
+
+
+    <div
+        class="load-more-wrapper"
+        id="loadMoreWrapper"
+    >
+
+        <button
+            class="load-more"
+            id="loadMore"
+            onclick="loadMoreCodes()"
+        >
+            CARREGAR MAIS
+        </button>
+
+    </div>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    Web Chat © 2026
+
+    <div class="automatic">
+
+        <span class="status-dot"></span>
+
+        Sincronização automática ativada
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+    Código copiado
+</div>
+
+
+
+<script>
+
+
+/* ============================================================
+   CONFIGURAÇÕES
+============================================================ */
+
+
+/*
+   Quantos códigos aparecem inicialmente.
+*/
+
+const INITIAL_CODES = 10;
+
+
+/*
+   Quantos códigos aparecem cada vez que
+   o cliente clicar em "CARREGAR MAIS".
+*/
+
+const CODES_PER_PAGE = 10;
+
+
+
+/* ============================================================
+   DADOS
+============================================================ */
+
+
+/*
+   ESTES SÃO APENAS EXEMPLOS.
+
+   Depois vamos conectar esta parte
+   diretamente à sua fonte real.
+
+   Não será necessário alterar o visual.
+*/
+
+let allCodes = [
+
+    {
+        id: 1,
+        service: "Google",
+        description: "Código de verificação",
+        code: "583921",
+        time: "12:42:18"
+    },
+
+    {
+        id: 2,
+        service: "Microsoft",
+        description: "Código de segurança",
+        code: "817294",
+        time: "12:41:52"
+    },
+
+    {
+        id: 3,
+        service: "Adobe",
+        description: "Seu código de acesso",
+        code: "294816",
+        time: "12:40:27"
+    },
+
+    {
+        id: 4,
+        service: "Google",
+        description: "Código de confirmação",
+        code: "741205",
+        time: "12:39:11"
+    },
+
+    {
+        id: 5,
+        service: "Microsoft",
+        description: "Código de verificação",
+        code: "936182",
+        time: "12:37:49"
+    },
+
+    {
+        id: 6,
+        service: "Adobe",
+        description: "Código de segurança",
+        code: "428751",
+        time: "12:36:22"
+    },
+
+    {
+        id: 7,
+        service: "Google",
+        description: "Código de acesso",
+        code: "615839",
+        time: "12:34:08"
+    },
+
+    {
+        id: 8,
+        service: "Microsoft",
+        description: "Código de confirmação",
+        code: "302917",
+        time: "12:32:41"
+    },
+
+    {
+        id: 9,
+        service: "Google",
+        description: "Código de verificação",
+        code: "851426",
+        time: "12:30:16"
+    },
+
+    {
+        id: 10,
+        service: "Adobe",
+        description: "Seu código de acesso",
+        code: "729513",
+        time: "12:28:54"
+    },
+
+    {
+        id: 11,
+        service: "Microsoft",
+        description: "Código de segurança",
+        code: "164829",
+        time: "12:26:33"
+    },
+
+    {
+        id: 12,
+        service: "Google",
+        description: "Código de confirmação",
+        code: "490216",
+        time: "12:24:18"
+    }
+
+];
+
+
+
+/* ============================================================
+   CONTROLE
+============================================================ */
+
+let visibleCount =
+    INITIAL_CODES;
+
+
+/*
+   Guarda o ID do último código
+   que já estava na página.
+
+   Isso permite detectar código novo.
+*/
+
+let newestCodeId =
+    allCodes.length
+        ? allCodes[0].id
+        : null;
+
+
+
+/* ============================================================
+   ÍCONE DO SERVIÇO
+============================================================ */
+
+function getServiceIcon(service) {
+
+    const firstLetter =
+        service
+            .trim()
+            .charAt(0)
+            .toUpperCase();
+
+    return firstLetter || "•";
+}
+
+
+
+/* ============================================================
+   ESCAPE
+============================================================ */
+
+function escapeHTML(value) {
+
+    return String(value)
+
+        .replace(/&/g, "&amp;")
+
+        .replace(/</g, "&lt;")
+
+        .replace(/>/g, "&gt;")
+
+        .replace(/"/g, "&quot;")
+
+        .replace(/'/g, "&#039;");
+}
+
+
+function escapeAttribute(value) {
+
+    return String(value)
+
+        .replace(/\\/g, "\\\\")
+
+        .replace(/'/g, "\\'");
+
+}
+
+
+
+/* ============================================================
+   RENDERIZAR
+============================================================ */
+
+function renderCodes(
+    highlightNewest = false
+) {
+
+    const container =
+        document.getElementById(
+            "codesList"
+        );
+
+
+    container.innerHTML = "";
+
+
+    const visibleCodes =
+        allCodes.slice(
+            0,
+            visibleCount
+        );
+
+
+    /*
+       Nenhum código.
+    */
+
+    if (
+        visibleCodes.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="empty">
+
+                Nenhum código recebido ainda.
+
+            </div>
+
+        `;
+
+
+        document
+            .getElementById(
+                "loadMoreWrapper"
+            )
+            .style.display = "none";
+
+
+        return;
+    }
+
+
+
+    /*
+       Criar cada card.
+    */
+
+    visibleCodes.forEach(
+        (item, index) => {
+
+            const card =
+                document.createElement(
+                    "article"
+                );
+
+
+            card.className =
+                "code-card";
+
+
+            /*
+               Destacar somente o código
+               mais recente quando necessário.
+            */
+
+            if (
+                highlightNewest &&
+                index === 0
+            ) {
+
+                card.classList.add(
+                    "new-code"
+                );
+
+            }
+
+
+
+            card.innerHTML = `
+
+                <div class="code-top">
+
+
+                    <div class="service">
+
+
+                        <div class="service-icon">
+
+                            ${escapeHTML(
+                                getServiceIcon(
+                                    item.service
+                                )
+                            )}
+
+                        </div>
+
+
+                        <span class="service-name">
+
+                            ${escapeHTML(
+                                item.service
+                            )}
+
+                        </span>
+
+
+                    </div>
+
+
+                    <span class="time">
+
+                        ${escapeHTML(
+                            item.time
+                        )}
+
+                    </span>
+
+
+                </div>
+
+
+
+                <div class="code-description">
+
+                    ${escapeHTML(
+                        item.description
+                    )}
+
+                </div>
+
+
+
+                <div class="code-row">
+
+
+                    <div class="code-value">
+
+                        ${escapeHTML(
+                            item.code
+                        )}
+
+                    </div>
+
+
+                    <button
+                        class="copy-button"
+                        onclick="
+                            copyCode(
+                                '${escapeAttribute(
+                                    item.code
+                                )}',
+                                this
+                            )
+                        "
+                    >
+
+                        COPIAR
+
+                    </button>
+
+
+                </div>
+
+            `;
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+
+
+    /*
+       Mostrar ou esconder
+       o botão CARREGAR MAIS.
+    */
+
+    const wrapper =
+        document.getElementById(
+            "loadMoreWrapper"
+        );
+
+
+    if (
+        visibleCount >=
+        allCodes.length
+    ) {
+
+        wrapper.style.display =
+            "none";
+
+    }
+
+    else {
+
+        wrapper.style.display =
+            "flex";
+
+    }
+
+}
+
+
+
+/* ============================================================
+   CARREGAR MAIS
+============================================================ */
+
+function loadMoreCodes() {
+
+    visibleCount +=
+        CODES_PER_PAGE;
+
+
+    renderCodes();
+
+}
+
+
+
+/* ============================================================
+   COPIAR CÓDIGO
+============================================================ */
+
+async function copyCode(
+    code,
+    button
+) {
+
+    try {
+
+        await navigator
+            .clipboard
+            .writeText(code);
+
+
+        button.textContent =
+            "COPIADO ✓";
+
+
+        button.classList.add(
+            "copied"
+        );
+
+
+        showToast(
+            "Código copiado"
+        );
+
+
+        setTimeout(
+            () => {
+
+                button.textContent =
+                    "COPIAR";
+
+                button.classList.remove(
+                    "copied"
+                );
+
+            },
+            1800
+        );
+
+    }
+
+
+    catch {
+
+        /*
+           Fallback para navegadores
+           sem acesso ao Clipboard API.
+        */
+
+        const textarea =
+            document.createElement(
+                "textarea"
+            );
+
+
+        textarea.value =
+            code;
+
+
+        textarea.style.position =
+            "fixed";
+
+        textarea.style.opacity =
+            "0";
+
+
+        document.body.appendChild(
+            textarea
+        );
+
+
+        textarea.select();
+
+
+        document.execCommand(
+            "copy"
+        );
+
+
+        textarea.remove();
+
+
+        button.textContent =
+            "COPIADO ✓";
+
+
+        button.classList.add(
+            "copied"
+        );
+
+
+        showToast(
+            "Código copiado"
+        );
+
+
+        setTimeout(
+            () => {
+
+                button.textContent =
+                    "COPIAR";
+
+                button.classList.remove(
+                    "copied"
+                );
+
+            },
+            1800
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   NOTIFICAÇÃO
+============================================================ */
+
+let toastTimeout;
+
+
+function showToast(message) {
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    clearTimeout(
+        toastTimeout
+    );
+
+
+    toastTimeout =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            1800
+        );
+
+}
+
+
+
+/* ============================================================
+   VERIFICAR NOVOS CÓDIGOS
+============================================================ */
+
+
+/*
+   ESTA FUNÇÃO É O PONTO QUE SERÁ
+   CONECTADO AO SEU GOOGLE SHEETS.
+
+   Ela será executada automaticamente.
+
+   Quando encontrar um código novo:
+
+       1. coloca o código no topo
+       2. atualiza a página sem F5
+       3. aplica a animação azul
+       4. mantém o histórico
+*/
+
+
+async function checkForNewCodes() {
+
+    try {
+
+        /*
+           =====================================================
+           AQUI ENTRARÁ A CONEXÃO REAL
+           =====================================================
+
+           Exemplo:
+
+           const response = await fetch(
+               "SUA_API"
+           );
+
+           const newData =
+               await response.json();
+
+
+           Depois:
+
+           allCodes = newData;
+
+           visibleCount =
+               Math.max(
+                   visibleCount,
+                   INITIAL_CODES
+               );
+
+           renderCodes(true);
+        */
+
+
+        /*
+           Por enquanto não faz nada,
+           pois os dados ainda são os exemplos.
+        */
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Erro ao atualizar códigos:",
+            error
+        );
+
+    }
+
+}
+
+
+
+/* ============================================================
+   ATUALIZAÇÃO AUTOMÁTICA
+============================================================ */
+
+
+/*
+   Verifica a cada 5 segundos.
+
+   O cliente NÃO precisa atualizar
+   a página manualmente.
+*/
+
+setInterval(
+    checkForNewCodes,
+    5000
+);
+
+
+
+/* ============================================================
+   INICIALIZAÇÃO
+============================================================ */
+
+renderCodes();
+
+</script>
+
+</body>
+</html>
