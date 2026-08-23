@@ -919,231 +919,233 @@
            MOBILE
         ===================================================== */
 
-        @media (max-width: 600px) {
-
-            header {
-
-                height: 64px;
-
-                padding:
-                    0 17px;
-            }
-
-
-            .brand-logo {
-
-                width: 33px;
-
-                height: 33px;
-
-                border-radius: 9px;
-            }
-
-
-            .brand-name {
-
-                font-size: 14px;
-            }
-
-
-            main {
-
-                width:
-                    calc(100% - 24px);
-
-                padding-top:
-                    48px;
-            }
-
-
-            .intro {
-
-                margin-bottom:
-                    34px;
-            }
-
-
-            h1 {
-
-                font-size: 30px;
-            }
-
-
-            .subtitle {
-
-                font-size: 13px;
-            }
-
-
-            .section-header {
-
-                margin-bottom:
-                    11px;
-            }
-
-
-            .live-update {
-
-                font-size: 10px;
-            }
-
-
-            .code-card {
-
-                padding:
-                    15px;
-            }
-
-
-            .code-top {
-
-                align-items:
-                    center;
-
-                margin-bottom:
-                    10px;
-            }
-
-
-            .service-name {
-
-                font-size:
-                    13px;
-            }
-
-
-            .time {
-
-                color:
-                    var(--blue-light);
-
-                font-size:
-                    12px;
-
-                font-weight:
-                    700;
-            }
-
-
-            .time::before {
-
-                font-size:
-                    13px;
-            }
-
-
-            .code-description {
-
-                margin-bottom:
-                    12px;
-            }
-
-
-            .code-row {
-
-                flex-direction:
-                    column;
-
-                align-items:
-                    stretch;
-            }
-
-
-            .code-value {
-
-                width:
-                    100%;
-
-                height:
-                    50px;
-
-                justify-content:
-                    center;
-
-                font-size:
-                    17px;
-            }
-
-
-            .copy-button {
-
-                width:
-                    100%;
-
-                height:
-                    43px;
-            }
-
-
-            .status {
-
-                font-size:
-                    0;
-            }
-
-
-            .status-dot {
-
-                width:
-                    8px;
-
-                height:
-                    8px;
-            }
-        }
-
-.refresh-button {
-    margin-left: 12px;
-    padding: 7px 12px;
-    border: 1px solid rgba(0, 140, 255, 0.35);
-    border-radius: 7px;
-    background: rgba(0, 140, 255, 0.08);
-    color: #5eb1ff;
-    font-size: 10px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.refresh-button:hover {
-    background: rgba(0, 140, 255, 0.18);
-    border-color: rgba(0, 140, 255, 0.6);
-    color: #fff;
-}
-
-.refresh-button:active {
-    transform: scale(0.96);
-}
-
-.refresh-button.loading {
-    opacity: 0.6;
-    pointer-events: none;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.brand-logo {
-    width: 40px;
-    height: 40px;
-    object-fit: cover;
-    border-radius: 10px;
-    flex-shrink: 0;
-}
-
-.brand span {
-    font-size: 18px;
-    font-weight: 700;
-    color: #ffffff;
-}
-
-.site-logo {
-    width: 125px;
-    height: auto;
-    display: block;
+@media (max-width: 600px) {
+
+    /* =========================
+       HEADER MOBILE
+       ========================= */
+
+    header {
+        height: 60px;
+        padding: 0 16px;
+    }
+
+    .brand {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .brand-logo {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+    }
+
+    .brand-name {
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .status {
+        gap: 6px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .status-dot {
+        width: 6px;
+        height: 6px;
+    }
+
+
+    /* =========================
+       CONTEÚDO
+       ========================= */
+
+    main {
+        width: calc(100% - 24px);
+        max-width: none;
+        padding: 42px 0 35px;
+    }
+
+
+    /* =========================
+       INTRO
+       ========================= */
+
+    .intro {
+        margin-bottom: 30px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        font-size: 29px;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        line-height: 1.5;
+        padding: 0 8px;
+    }
+
+
+    /* =========================
+       CABEÇALHO DA LISTA
+       ========================= */
+
+    .section-header {
+        margin-bottom: 10px;
+        gap: 8px;
+    }
+
+    .section-title {
+        font-size: 10px;
+        letter-spacing: 1.2px;
+    }
+
+    .live-update {
+        gap: 6px;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .refresh-button {
+        margin-left: 5px;
+        padding: 6px 9px;
+        font-size: 9px;
+        border-radius: 7px;
+    }
+
+
+    /* =========================
+       CARDS
+       ========================= */
+
+    .codes-list {
+        gap: 9px;
+    }
+
+    .code-card {
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+
+    /* =========================
+       TOPO DO CARD
+       ========================= */
+
+    .code-top {
+        min-height: 28px;
+        margin-bottom: 9px;
+    }
+
+    .service {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .service-icon {
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: 7px;
+        font-size: 11px;
+    }
+
+    .service-name {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .time {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .time::before {
+        font-size: 12px;
+    }
+
+
+    /* =========================
+       EMAIL
+       ========================= */
+
+    .code-description {
+        font-size: 11px;
+        margin-bottom: 11px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+
+    /* =========================
+       CÓDIGO
+       ========================= */
+
+    .code-row {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .code-value {
+        width: 100%;
+        height: 48px;
+        justify-content: center;
+        padding: 0 12px;
+        font-size: 16px;
+        letter-spacing: 1.4px;
+    }
+
+    .copy-button {
+        width: 100%;
+        height: 43px;
+        font-size: 10px;
+        border-radius: 10px;
+    }
+
+
+    /* =========================
+       CARREGAR MAIS
+       ========================= */
+
+    .load-more-wrapper {
+        padding: 20px 0 5px;
+    }
+
+    .load-more {
+        height: 41px;
+        padding: 0 20px;
+        font-size: 10px;
+    }
+
+
+    /* =========================
+       FOOTER
+       ========================= */
+
+    footer {
+        padding: 18px 15px 30px;
+        font-size: 9px;
+    }
+
+    .automatic {
+        font-size: 9px;
+    }
 }
         
     </style>
