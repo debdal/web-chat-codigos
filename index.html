@@ -920,6 +920,44 @@
            MOBILE
         ===================================================== */
 
+
+        /* =====================================================
+           BOTÃO ATUALIZAR
+        ===================================================== */
+
+        .refresh-button {
+            height: 32px;
+            padding: 0 11px;
+            border: 1px solid rgba(22,131,255,0.25);
+            border-radius: 7px;
+            background: var(--blue-soft);
+            color: #5da9ff;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease,
+                color 0.2s ease,
+                transform 0.1s ease;
+        }
+
+        .refresh-button:hover {
+            background: rgba(22,131,255,0.18);
+            border-color: rgba(22,131,255,0.45);
+            color: #ffffff;
+        }
+
+        .refresh-button:active {
+            transform: scale(0.97);
+        }
+
+        .refresh-button.loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
 @media (max-width: 768px) {
 
     html,
@@ -1200,7 +1238,7 @@
 
     <div class="brand">
         <img
-            src="/logo-inewcode.png"
+            src="/favicon.png?v=3"
             alt="inewcode"
             class="brand-logo"
         >
