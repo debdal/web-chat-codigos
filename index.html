@@ -3,6 +3,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Central de Códigos</title>
 
@@ -919,60 +920,67 @@
            MOBILE
         ===================================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
-    /* =========================
-       HEADER MOBILE
-       ========================= */
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
 
+    /* HEADER */
     header {
+        width: 100%;
         height: 60px;
-        padding: 0 16px;
+        padding: 0 14px;
+        gap: 10px;
     }
 
     .brand {
-        gap: 8px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
         min-width: 0;
+        flex: 1;
     }
 
     .brand-logo {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
         object-fit: contain;
+        flex: 0 0 24px;
     }
 
     .brand-name {
         font-size: 15px;
+        line-height: 1;
         white-space: nowrap;
     }
 
     .status {
-        gap: 6px;
-        font-size: 10px;
+        flex: 0 0 auto;
+        gap: 5px;
+        font-size: 9px;
         white-space: nowrap;
     }
 
     .status-dot {
         width: 6px;
         height: 6px;
+        box-shadow:
+            0 0 0 3px rgba(49,209,124,0.08),
+            0 0 10px rgba(49,209,124,0.30);
     }
 
-
-    /* =========================
-       CONTEÚDO
-       ========================= */
-
+    /* CONTEÚDO */
     main {
         width: calc(100% - 24px);
         max-width: none;
-        padding: 42px 0 35px;
+        padding: 42px 0 32px;
     }
 
-
-    /* =========================
-       INTRO
-       ========================= */
-
+    /* INTRO */
     .intro {
         margin-bottom: 30px;
     }
@@ -984,7 +992,7 @@
     }
 
     h1 {
-        font-size: 29px;
+        font-size: clamp(28px, 8vw, 34px);
         line-height: 1.1;
         letter-spacing: -1px;
         margin-bottom: 10px;
@@ -993,64 +1001,64 @@
     .subtitle {
         font-size: 12px;
         line-height: 1.5;
-        padding: 0 8px;
+        padding: 0 5px;
     }
 
-
-    /* =========================
-       CABEÇALHO DA LISTA
-       ========================= */
-
+    /* CABEÇALHO DA LISTA */
     .section-header {
-        margin-bottom: 10px;
+        align-items: center;
         gap: 8px;
+        margin-bottom: 10px;
     }
 
     .section-title {
         font-size: 10px;
-        letter-spacing: 1.2px;
-    }
-
-    .live-update {
-        gap: 6px;
-        font-size: 9px;
+        letter-spacing: 1.1px;
         white-space: nowrap;
     }
 
-    .refresh-button {
-        margin-left: 5px;
-        padding: 6px 9px;
-        font-size: 9px;
-        border-radius: 7px;
+    .live-update {
+        gap: 5px;
+        font-size: 8px;
+        white-space: nowrap;
+        margin-left: auto;
     }
 
+    .refresh-button {
+        height: 32px;
+        padding: 0 9px;
+        border: 1px solid rgba(22,131,255,0.25);
+        border-radius: 7px;
+        background: var(--blue-soft);
+        color: #5da9ff;
+        font-size: 8px;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+    }
 
-    /* =========================
-       CARDS
-       ========================= */
-
+    /* CARDS */
     .codes-list {
+        width: 100%;
         gap: 9px;
     }
 
     .code-card {
+        width: 100%;
         padding: 14px;
         border-radius: 13px;
     }
 
-
-    /* =========================
-       TOPO DO CARD
-       ========================= */
-
     .code-top {
+        width: 100%;
         min-height: 28px;
         margin-bottom: 9px;
+        gap: 8px;
     }
 
     .service {
-        gap: 8px;
         min-width: 0;
+        gap: 8px;
     }
 
     .service-icon {
@@ -1062,6 +1070,7 @@
     }
 
     .service-name {
+        max-width: 42vw;
         font-size: 13px;
         white-space: nowrap;
         overflow: hidden;
@@ -1069,6 +1078,7 @@
     }
 
     .time {
+        flex: 0 0 auto;
         font-size: 10px;
         gap: 4px;
     }
@@ -1077,25 +1087,18 @@
         font-size: 12px;
     }
 
-
-    /* =========================
-       EMAIL
-       ========================= */
-
     .code-description {
-        font-size: 11px;
+        max-width: 100%;
         margin-bottom: 11px;
+        font-size: 11px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
-
-    /* =========================
-       CÓDIGO
-       ========================= */
-
+    /* CÓDIGO + COPIAR */
     .code-row {
+        width: 100%;
         display: flex;
         flex-direction: column;
         align-items: stretch;
@@ -1104,41 +1107,36 @@
 
     .code-value {
         width: 100%;
+        min-width: 0;
         height: 48px;
         justify-content: center;
         padding: 0 12px;
         font-size: 16px;
-        letter-spacing: 1.4px;
+        letter-spacing: 1.3px;
     }
 
     .copy-button {
         width: 100%;
         height: 43px;
-        font-size: 10px;
+        padding: 0 12px;
         border-radius: 10px;
+        font-size: 10px;
     }
 
-
-    /* =========================
-       CARREGAR MAIS
-       ========================= */
-
+    /* CARREGAR MAIS */
     .load-more-wrapper {
         padding: 20px 0 5px;
     }
 
     .load-more {
-        height: 41px;
+        min-height: 41px;
         padding: 0 20px;
         font-size: 10px;
     }
 
-
-    /* =========================
-       FOOTER
-       ========================= */
-
+    /* FOOTER */
     footer {
+        width: 100%;
         padding: 18px 15px 30px;
         font-size: 9px;
     }
@@ -1146,9 +1144,48 @@
     .automatic {
         font-size: 9px;
     }
+
+    /* TELAS MUITO PEQUENAS */
+    @media (max-width: 380px) {
+
+        header {
+            padding: 0 10px;
+        }
+
+        .brand-logo {
+            width: 22px;
+            height: 22px;
+            flex-basis: 22px;
+        }
+
+        .brand-name {
+            font-size: 14px;
+        }
+
+        .status {
+            font-size: 8px;
+        }
+
+        .section-title {
+            font-size: 9px;
+        }
+
+        .live-update {
+            font-size: 7px;
+        }
+
+        .refresh-button {
+            padding: 0 7px;
+            font-size: 7px;
+        }
+
+        .service-name {
+            max-width: 35vw;
+        }
+    }
 }
-        
-    </style>
+
+</style>
 </head>
 
 
