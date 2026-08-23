@@ -2,14 +2,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <link rel="icon" type="image/png" href="/favicon.png?v=2">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Central de Códigos</title>
 
-    <link rel="shortcut icon" href="/favicon.png?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png?v=2">
+    
+    
+    
     <meta
         name="description"
         content="Central de códigos Web Chat"
@@ -958,7 +959,28 @@
             pointer-events: none;
         }
 
+        /* Evita custo visual desnecessário em dispositivos que pedem menos movimento. */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
 @media (max-width: 768px) {
+
+    header {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(5,8,13,0.98);
+    }
 
     html,
     body {
@@ -1183,10 +1205,11 @@
         font-size: 9px;
     }
 
-    /* TELAS MUITO PEQUENAS */
-    @media (max-width: 380px) {
+}
 
-        header {
+@media (max-width: 380px) {
+
+    header {
             padding: 0 10px;
         }
 
@@ -1220,9 +1243,27 @@
         .service-name {
             max-width: 35vw;
         }
+
     }
+
+</style>
+<style>
+/* Logo principal do cabeçalho */
+.brand-logo {
+    width: 110px;
+    height: 32px;
+    display: block;
+    object-fit: contain;
+    object-position: left center;
+    flex: 0 0 auto;
 }
 
+@media (max-width: 640px) {
+    .brand-logo {
+        width: 96px;
+        height: 28px;
+    }
+}
 </style>
 </head>
 
@@ -1235,10 +1276,12 @@
 ========================================================= -->
 
 <header>
+        <img src="/logo.png" alt="inewcode" class="brand-logo">
+
 
     <div class="brand">
         <img
-            src="/favicon.png?v=3"
+            src="/favicon.png?v=4"
             alt="inewcode"
             class="brand-logo"
         >
@@ -1459,219 +1502,75 @@ function escapeAttribute(value) {
    RENDERIZAR
 ============================================================ */
 
-function renderCodes(
-    highlightNewest = false
-) {
+function renderCodes(highlightNewest = false) {
+    const container = document.getElementById("codesList");
+    const wrapper = document.getElementById("loadMoreWrapper");
 
-    const container =
-        document.getElementById(
-            "codesList"
-        );
+    if (!container || !wrapper) return;
 
+    const visibleCodes = allCodes.slice(0, visibleCount);
 
-    container.innerHTML = "";
-
-
-    const visibleCodes =
-        allCodes.slice(
-            0,
-            visibleCount
-        );
-
-
-    /*
-       Nenhum código.
-    */
-
-    if (
-        visibleCodes.length === 0
-    ) {
-
+    if (visibleCodes.length === 0) {
         container.innerHTML = `
-
             <div class="empty">
-
                 Nenhum código recebido ainda.
-
             </div>
-
         `;
-
-
-        document
-            .getElementById(
-                "loadMoreWrapper"
-            )
-            .style.display = "none";
-
-
+        wrapper.style.display = "none";
         return;
     }
 
+    const fragment = document.createDocumentFragment();
 
+    visibleCodes.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "code-card";
 
-    /*
-       Criar cada card.
-    */
-
-    visibleCodes.forEach(
-        (item, index) => {
-
-            const card =
-                document.createElement(
-                    "article"
-                );
-
-
-            card.className =
-                "code-card";
-
-
-            /*
-               Destacar somente o código
-               mais recente quando necessário.
-            */
-
-            if (
-                highlightNewest &&
-                index === 0
-            ) {
-
-                card.classList.add(
-                    "new-code"
-                );
-
-            }
-
-
-
-            card.innerHTML = `
-
-                <div class="code-top">
-
-
-                    <div class="service">
-
-
-                        <div class="service-icon">
-
-                            ${escapeHTML(
-                                getServiceIcon(
-                                    item.service
-                                )
-                            )}
-
-                        </div>
-
-
-                        <span class="service-name">
-
-                            ${escapeHTML(
-                                item.service
-                            )}
-
-                        </span>
-
-
-                    </div>
-
-
-                    <span class="time">
-
-                        ${escapeHTML(
-                            item.time
-                        )}
-
-                    </span>
-
-
-                </div>
-
-
-
-                <div class="code-description">
-
-                    ${escapeHTML(
-                        item.description
-                    )}
-
-                </div>
-
-
-
-                <div class="code-row">
-
-
-                    <div class="code-value">
-
-                        ${escapeHTML(
-                            item.code
-                        )}
-
-                    </div>
-
-
-                    <button
-                        class="copy-button"
-                        onclick="
-                            copyCode(
-                                '${escapeAttribute(
-                                    item.code
-                                )}',
-                                this
-                            )
-                        "
-                    >
-
-                        COPIAR
-
-                    </button>
-
-
-                </div>
-
-            `;
-
-
-            container.appendChild(
-                card
-            );
-
+        if (highlightNewest && index === 0) {
+            card.classList.add("new-code");
         }
-    );
 
+        card.innerHTML = `
+            <div class="code-top">
+                <div class="service">
+                    <div class="service-icon">
+                        ${escapeHTML(getServiceIcon(item.service))}
+                    </div>
+                    <span class="service-name">
+                        ${escapeHTML(item.service)}
+                    </span>
+                </div>
 
+                <span class="time">
+                    ${escapeHTML(item.time)}
+                </span>
+            </div>
 
-    /*
-       Mostrar ou esconder
-       o botão CARREGAR MAIS.
-    */
+            <div class="code-description">
+                ${escapeHTML(item.description)}
+            </div>
 
-    const wrapper =
-        document.getElementById(
-            "loadMoreWrapper"
-        );
+            <div class="code-row">
+                <div class="code-value">
+                    ${escapeHTML(item.code)}
+                </div>
 
+                <button
+                    class="copy-button"
+                    type="button"
+                    data-code="${escapeHTML(item.code)}"
+                >
+                    COPIAR
+                </button>
+            </div>
+        `;
 
-    if (
-        visibleCount >=
-        allCodes.length
-    ) {
+        fragment.appendChild(card);
+    });
 
-        wrapper.style.display =
-            "none";
-
-    }
-
-    else {
-
-        wrapper.style.display =
-            "flex";
-
-    }
-
+    container.replaceChildren(fragment);
+    wrapper.style.display = visibleCount >= allCodes.length ? "none" : "flex";
 }
-
 
 
 /* ============================================================
@@ -1679,136 +1578,81 @@ function renderCodes(
 ============================================================ */
 
 function loadMoreCodes() {
-
-    visibleCount +=
-        CODES_PER_PAGE;
-
-
+    visibleCount += CODES_PER_PAGE;
     renderCodes();
-
 }
-
 
 
 /* ============================================================
    COPIAR CÓDIGO
 ============================================================ */
 
-async function copyCode(
-    code,
-    button
-) {
+function setCopiedState(button) {
+    if (!button) return;
 
-    try {
+    button.textContent = "COPIADO ✓";
+    button.classList.add("copied");
 
-        await navigator
-            .clipboard
-            .writeText(code);
+    clearTimeout(button._copyTimeout);
 
-
-        button.textContent =
-            "COPIADO ✓";
-
-
-        button.classList.add(
-            "copied"
-        );
-
-
-        showToast(
-            "Código copiado"
-        );
-
-
-        setTimeout(
-            () => {
-
-                button.textContent =
-                    "COPIAR";
-
-                button.classList.remove(
-                    "copied"
-                );
-
-            },
-            1800
-        );
-
-    }
-
-
-    catch {
-
-        /*
-           Fallback para navegadores
-           sem acesso ao Clipboard API.
-        */
-
-        const textarea =
-            document.createElement(
-                "textarea"
-            );
-
-
-        textarea.value =
-            code;
-
-
-        textarea.style.position =
-            "fixed";
-
-        textarea.style.opacity =
-            "0";
-
-
-        document.body.appendChild(
-            textarea
-        );
-
-
-        textarea.select();
-
-
-        document.execCommand(
-            "copy"
-        );
-
-
-        textarea.remove();
-
-
-        button.textContent =
-            "COPIADO ✓";
-
-
-        button.classList.add(
-            "copied"
-        );
-
-
-        showToast(
-            "Código copiado"
-        );
-
-
-        setTimeout(
-            () => {
-
-                button.textContent =
-                    "COPIAR";
-
-                button.classList.remove(
-                    "copied"
-                );
-
-            },
-            1800
-        );
-
-    }
-
+    button._copyTimeout = setTimeout(() => {
+        button.textContent = "COPIAR";
+        button.classList.remove("copied");
+    }, 1800);
 }
 
+
+async function copyCode(code, button) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(code);
+        } else {
+            throw new Error("Clipboard API indisponível");
+        }
+
+        setCopiedState(button);
+        showToast("Código copiado");
+    } catch {
+        const textarea = document.createElement("textarea");
+
+        textarea.value = code;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        textarea.style.top = "0";
+
+        document.body.appendChild(textarea);
+        textarea.select();
+
+        const copied = document.execCommand("copy");
+        textarea.remove();
+
+        if (copied) {
+            setCopiedState(button);
+            showToast("Código copiado");
+        } else {
+            showToast("Não foi possível copiar");
+        }
+    }
+}
+
+
+/* ============================================================
+   CLIQUE NOS BOTÕES DE COPIAR
+   Usa delegação de eventos para não criar um listener por card.
+============================================================ */
+
+const codesList = document.getElementById("codesList");
+
+if (codesList) {
+    codesList.addEventListener("click", (event) => {
+        const button = event.target.closest(".copy-button");
+
+        if (!button || !codesList.contains(button)) return;
+
+        copyCode(button.dataset.code || "", button);
+    });
+}
 
 
 /* ============================================================
@@ -1817,82 +1661,57 @@ async function copyCode(
 
 let toastTimeout;
 
-
 function showToast(message) {
+    const toast = document.getElementById("toast");
 
-    const toast =
-        document.getElementById(
-            "toast"
-        );
+    if (!toast) return;
 
+    toast.textContent = message;
+    toast.classList.add("show");
 
-    toast.textContent =
-        message;
+    clearTimeout(toastTimeout);
 
-
-    toast.classList.add(
-        "show"
-    );
-
-
-    clearTimeout(
-        toastTimeout
-    );
-
-
-    toastTimeout =
-        setTimeout(
-            () => {
-
-                toast.classList.remove(
-                    "show"
-                );
-
-            },
-            1800
-        );
-
+    toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 1800);
 }
 
 
-
 /* ============================================================
-   VERIFICAR NOVOS CÓDIGOS
+   SINCRONIZAÇÃO COM A API
 ============================================================ */
 
+const API_URL = "https://api.inewcode.online/api/codigos";
+const POLL_INTERVAL = 5000;
+const ERROR_RETRY_INTERVAL = 15000;
+const REQUEST_TIMEOUT = 8000;
 
-/*
-   ESTA FUNÇÃO É O PONTO QUE SERÁ
-   CONECTADO AO SEU GOOGLE SHEETS.
-
-   Ela será executada automaticamente.
-
-   Quando encontrar um código novo:
-
-       1. coloca o código no topo
-       2. atualiza a página sem F5
-       3. aplica a animação azul
-       4. mantém o histórico
-*/
+let isFetching = false;
+let pollTimer = null;
 
 
-
-/* ============================================================
-   VERIFICAR NOVOS DADOS
-============================================================ */
 async function checkForNewCodes() {
+    // Evita duas requisições simultâneas.
+    if (isFetching) return false;
+
+    isFetching = true;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+        () => controller.abort(),
+        REQUEST_TIMEOUT
+    );
+
     try {
-        const response = await fetch(
-            "https://api.inewcode.online/api/codigos",
-            {
-                method: "GET",
-                headers: {
-                    "Accept": "application/json"
-                },
-                mode: "cors",
-                cache: "no-store"
-            }
-        );
+        const response = await fetch(API_URL, {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            },
+            mode: "cors",
+            cache: "no-store",
+            signal: controller.signal
+        });
 
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
@@ -1908,177 +1727,134 @@ async function checkForNewCodes() {
             if (allCodes.length === 0) {
                 renderCodes(false);
             }
-            return;
+
+            return true;
         }
 
-        /*
-         * A API atualmente fornece:
-         * codigo
-         * email
-         * horario
-         * plataforma
-         *
-         * A ordem recebida da API é preservada.
-         */
-
-        const mappedData = data.map((item) => {
-
-            const service = item.plataforma || "Desconhecido";
-            const code = item.codigo || "";
-            const time = item.horario || "";
-            const email = item.email || "";
-
-            /*
-             * Chave usada para identificar o registro.
-             */
-            const id = `${service}|${code}|${time}|${email}`;
-
-            return {
-                id: id,
-                service: service,
-                description: email
-                    ? `Para: ${email}`
-                    : "Registro recebido",
-                code: code,
-                time: time
-            };
-        });
-
-        /*
-         * Remove possíveis duplicados vindos da própria API.
-         */
         const uniqueCodes = [];
         const seen = new Set();
 
-        for (const item of mappedData) {
-            if (!seen.has(item.id)) {
-                seen.add(item.id);
-                uniqueCodes.push(item);
-            }
+        for (const item of data) {
+            const service = String(item?.plataforma || "Desconhecido");
+            const code = String(item?.codigo || "");
+            const time = String(item?.horario || "");
+            const email = String(item?.email || "");
+
+            const id = `${service}|${code}|${time}|${email}`;
+
+            if (seen.has(id)) continue;
+
+            seen.add(id);
+
+            uniqueCodes.push({
+                id,
+                service,
+                description: email
+                    ? `Para: ${email}`
+                    : "Registro recebido",
+                code,
+                time
+            });
         }
 
-        /*
-         * Consideramos o primeiro registro retornado
-         * pela API como o mais recente.
-         */
         const newestCode = uniqueCodes[0] || null;
-
-        const newestKey = newestCode
-            ? newestCode.id
-            : null;
-
-        /*
-         * Verifica se chegou algo novo.
-         */
+        const newestKey = newestCode ? newestCode.id : null;
         const isFirstLoad = lastNewestKey === null;
         const hasNewCode =
             newestKey !== null &&
             newestKey !== lastNewestKey;
 
-        /*
-         * Só renderiza novamente quando:
-         * - é o primeiro carregamento;
-         * - chegou código novo;
-         * - a quantidade de dados mudou.
-         */
+        // Se nada mudou, não toca no DOM.
         if (
-            isFirstLoad ||
-            hasNewCode ||
-            uniqueCodes.length !== allCodes.length
+            !isFirstLoad &&
+            !hasNewCode &&
+            uniqueCodes.length === allCodes.length
         ) {
-
-            /*
-             * Mantém o histórico existente e adiciona
-             * os registros novos.
-             */
-            const codesMap = new Map();
-
-            /*
-             * Primeiro adicionamos os registros existentes.
-             */
-            allCodes.forEach((item) => {
-                codesMap.set(item.id, item);
-            });
-
-            /*
-             * Depois adicionamos os dados da API.
-             */
-            uniqueCodes.forEach((item) => {
-                codesMap.set(item.id, item);
-            });
-
-            /*
-             * A API já deve entregar os mais recentes primeiro.
-             * Para preservar essa ordem, usamos a ordem da resposta
-             * e depois adicionamos registros antigos que não vieram.
-             */
-            const apiIds = new Set(
-                uniqueCodes.map(item => item.id)
-            );
-
-            const oldCodes = allCodes.filter(
-                item => !apiIds.has(item.id)
-            );
-
-            allCodes = [
-                ...uniqueCodes,
-                ...oldCodes
-            ];
-
-            /*
-             * Atualiza o controle do código mais recente.
-             */
-            const shouldHighlight =
-                !isFirstLoad && hasNewCode;
-
-            lastNewestKey = newestKey;
-
-            /*
-             * Garante que o usuário continue vendo
-             * pelo menos os primeiros códigos.
-             */
-            visibleCount = Math.max(
-                visibleCount,
-                INITIAL_CODES
-            );
-
-            renderCodes(shouldHighlight);
+            return true;
         }
 
+        // A API é a fonte principal e deve trazer os mais recentes primeiro.
+        // Registros antigos que a API deixou de retornar são preservados.
+        const apiIds = new Set(uniqueCodes.map(item => item.id));
+        const oldCodes = allCodes.filter(item => !apiIds.has(item.id));
+
+        allCodes = [
+            ...uniqueCodes,
+            ...oldCodes
+        ];
+
+        lastNewestKey = newestKey;
+        visibleCount = Math.max(visibleCount, INITIAL_CODES);
+
+        renderCodes(!isFirstLoad && hasNewCode);
+
+        return true;
     } catch (error) {
+        if (error?.name !== "AbortError") {
+            console.error("Falha na sincronização da API:", error);
+        }
 
-        console.error(
-            "Falha na sincronização da API:",
-            error
-        );
-
-        /*
-         * Não apagamos os dados que já estavam na tela
-         * caso a API fique temporariamente indisponível.
-         */
+        // Mantém o que já está na tela se a API estiver indisponível.
+        return false;
+    } finally {
+        clearTimeout(timeoutId);
+        isFetching = false;
     }
 }
 
 
-
 /* ============================================================
-   ATUALIZAÇÃO AUTOMÁTICA
+   POLLING INTELIGENTE
+
+   - 5s enquanto a página está visível.
+   - Pausa completamente quando a aba fica oculta.
+   - Em erro, espera 15s antes de tentar novamente.
+   - Nunca executa duas requisições ao mesmo tempo.
 ============================================================ */
+
+function scheduleNextCheck(delay = POLL_INTERVAL) {
+    clearTimeout(pollTimer);
+
+    if (document.hidden) return;
+
+    pollTimer = setTimeout(runPoll, delay);
+}
+
+
+async function runPoll() {
+    if (document.hidden) return;
+
+    const success = await checkForNewCodes();
+
+    scheduleNextCheck(
+        success
+            ? POLL_INTERVAL
+            : ERROR_RETRY_INTERVAL
+    );
+}
 
 
 /*
-   Verifica a cada 5 segundos.
-
-   O cliente NÃO precisa atualizar
-   a página manualmente.
+   Primeira carga imediata.
 */
 
-checkForNewCodes();
+runPoll();
 
-setInterval(
-    checkForNewCodes,
-    5000
-);
+
+/*
+   Quando o usuário volta para a aba,
+   faz uma verificação imediatamente.
+*/
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+        clearTimeout(pollTimer);
+        runPoll();
+    } else {
+        clearTimeout(pollTimer);
+    }
+});
+
 
 /* ============================================================
    BOTÃO ATUALIZAR MANUALMENTE
@@ -2088,13 +1864,20 @@ const refreshButton = document.getElementById("refreshButton");
 
 if (refreshButton) {
     refreshButton.addEventListener("click", async () => {
+        if (isFetching) return;
+
         refreshButton.classList.add("loading");
         refreshButton.textContent = "ATUALIZANDO...";
 
         try {
-            await checkForNewCodes();
-        } catch (error) {
-            console.error("Erro ao atualizar:", error);
+            const success = await checkForNewCodes();
+
+            // Reinicia o relógio do polling depois do clique manual.
+            scheduleNextCheck(
+                success
+                    ? POLL_INTERVAL
+                    : ERROR_RETRY_INTERVAL
+            );
         } finally {
             refreshButton.classList.remove("loading");
             refreshButton.textContent = "ATUALIZAR";
@@ -2102,7 +1885,6 @@ if (refreshButton) {
     });
 }
 
-    
 </script>
 
 </body>
